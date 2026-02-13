@@ -1,0 +1,60 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Riders ──────────────────────────────────────────────
+    match /riders/{riderId} {
+
+      // Anyone authenticated can CREATE their own doc (sign-up).
+      // They CANNOT set isApproved to true on creation.
+      allow create: if request.auth != null
+                    && request.auth.uid == riderId
+                    && request.resource.data.isApproved == false;
+
+      // A rider can READ their own document.
+      allow read: if request.auth != null
+                  && request.auth.uid == riderId;
+
+      // A rider can UPDATE their own document,
+      // but CANNOT change the isApproved field.
+      // (Only an admin via Firebase Console / Admin SDK can change it.)
+      allow update: if request.auth != null
+                    && request.auth.uid == riderId
+                    && request.resource.data.isApproved == resource.data.isApproved;
+
+      // Riders cannot delete their own document.
+      allow delete: if false;
+
+      // ── Sub-collections under a rider (e.g. /riders/{id}/events) ──
+      match /{sub=**} {
+        allow read, write: if request.auth != null
+                           && request.auth.uid == riderId;
+      }
+    }
+
+    // ── Orders ──────────────────────────────────────────────
+    match /orders/{orderId} {
+
+      // Any authenticated rider can read orders (to receive assignments).
+      allow read: if request.auth != null;
+
+      // Riders can update orders (accept / decline / deliver).
+      allow update: if request.auth != null;
+
+      // Riders cannot create or delete orders
+      // (only backend / Admin SDK creates orders).
+      allow create, delete: if false;
+
+      // ── Sub-collections under an order (e.g. /orders/{id}/events) ──
+      match /{sub=**} {
+        allow read, write: if request.auth != null;
+      }
+    }
+
+    // ── Default: deny everything else ───────────────────────
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

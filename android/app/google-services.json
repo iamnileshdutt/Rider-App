@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "466359206097",
+    "project_id": "qmanjariders",
+    "storage_bucket": "qmanjariders.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:466359206097:android:8ae0a853eed0f1984005f0",
+        "android_client_info": {
+          "package_name": "com.qmanja.riders"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDbfSkaJq49eY0YB5n1fa0CG1cCSx74Nl4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

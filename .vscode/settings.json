@@ -1,0 +1,8 @@
+{
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "cmake.sourceDirectory": "D:/AA Delivery Rider App Qmanja/qmanja_rider/windows",
+  "java.dependency.syncWithFolderExplorer": true,
+  "java.format.settings.url": ".vscode/java-formatter.xml",
+  "java.import.gradle.wrapper.enabled": true,
+  "java.import.gradle.version": "8.13"
+}

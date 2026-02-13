@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(flutter build:*)",
+      "Bash(flutter clean:*)",
+      "Bash(flutter pub:*)",
+      "Bash(flutter analyze:*)",
+      "Bash(del \"D:\\\\AA Delivery Rider App Qmanja\\\\qmanja_rider\\\\lib\\\\providers\\\\order_provider.dart\")",
+      "Bash(del \"D:\\\\AA Delivery Rider App Qmanja\\\\qmanja_rider\\\\lib\\\\app_navigator.dart\")",
+      "Bash(dir:*)",
+      "Bash(xargs cat:*)",
+      "Bash(./gradlew.bat:*)",
+      "Bash(del \"D:\\\\AA Delivery Rider App Qmanja\\\\qmanja_rider\\\\lib\\\\services\\\\seed_service.dart\")"
+    ]
+  }
+}
